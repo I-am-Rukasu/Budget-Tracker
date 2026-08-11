@@ -1,0 +1,194 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Budget Quest</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <nav class="nav">
+      <b>Budget Quest</b>
+      <div class="nav-actions">
+        <a class="jump-link" href="#budgetForm">Start tracking</a>
+        <button id="resetButton" class="ghost-button" type="button">Reset</button>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <p class="kicker">Money game mode</p>
+        <h1>Build your budget, dodge surprises, unlock your goal.</h1>
+        <p id="heroMessage">Add money in, plan money out, and watch your savings quest grow.</p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#budgetForm">Add money move</a>
+          <a class="secondary-link" href="#timeline">Check the map</a>
+        </div>
+      </div>
+
+      <div class="wallet-scene" aria-label="Budget Quest wallet illustration">
+        <div class="sun"></div>
+        <div class="cloud cloud-one"></div>
+        <div class="cloud cloud-two"></div>
+        <div class="spark spark-one"></div>
+        <div class="spark spark-two"></div>
+        <div class="wallet">
+          <div class="wallet-flap"></div>
+          <div class="coin coin-one">$</div>
+          <div class="coin coin-two">$</div>
+          <div class="coin coin-three">$</div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="scoreboard" aria-label="Budget summary">
+      <article>
+        <span>Money ready</span>
+        <strong id="readyMoney">$0</strong>
+      </article>
+      <article>
+        <span>Coming soon</span>
+        <strong id="upcomingMoney">$0</strong>
+      </article>
+      <article>
+        <span>XP level</span>
+        <strong id="questLevel">1</strong>
+      </article>
+      <article>
+        <span>Badges</span>
+        <strong id="badgeCount">0</strong>
+      </article>
+    </section>
+
+    <section class="game-board" aria-label="Budget game board">
+      <div class="board-copy">
+        <p class="section-label">Quest board</p>
+        <h2 id="rankTitle">Rookie Saver</h2>
+        <p id="rankHint">Make budget moves to earn XP and move your token.</p>
+      </div>
+      <div class="board-path">
+        <div id="playerToken" class="player-token">$</div>
+        <span class="path-step active">Start</span>
+        <span class="path-step">Plan</span>
+        <span class="path-step">Shield</span>
+        <span class="path-step">Save</span>
+        <span class="path-step">Win</span>
+      </div>
+    </section>
+
+    <section class="progress-band">
+      <div>
+        <p class="section-label">Savings quest</p>
+        <h2 id="goalTitle">New headphones</h2>
+        <p id="goalHint">Your saved money fills the progress bar.</p>
+      </div>
+      <div class="meter-wrap">
+        <div class="meter"><span id="goalMeter"></span></div>
+        <p id="goalProgress">$0 / $50 saved</p>
+      </div>
+    </section>
+
+    <section class="arcade-panel" id="rewardArcade" aria-label="Unlocked reward mini-game">
+      <div class="arcade-copy">
+        <p class="section-label">Reward arcade</p>
+        <h2 id="arcadeTitle">Locked until your goal is saved.</h2>
+        <p id="arcadeHint">Reach your savings goal to unlock Coin Catch.</p>
+      </div>
+      <div class="arcade-machine">
+        <div class="arcade-stats">
+          <span>Score <b id="miniScore">0</b></span>
+          <span>Time <b id="miniTime">20</b></span>
+        </div>
+        <div id="miniGameArea" class="mini-game-area">
+          <p id="miniGameMessage">Save up for your goal to play.</p>
+        </div>
+        <button id="startMiniGame" type="button" disabled>Play Coin Catch</button>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <section class="panel">
+        <div class="panel-heading">
+          <p class="section-label">Quick add</p>
+          <h2>Choose your next move</h2>
+        </div>
+
+        <div class="move-buttons" aria-label="Fast budget moves">
+          <button type="button" data-preset="allowance">+ Allowance</button>
+          <button type="button" data-preset="treat">- Treat</button>
+          <button type="button" data-preset="surprise">- Future cost</button>
+        </div>
+
+        <form id="budgetForm" class="budget-form">
+          <label>
+            <span>What is it?</span>
+            <input id="itemName" type="text" maxlength="40" placeholder="Allowance, snack, game..." required>
+          </label>
+          <label>
+            <span>Amount</span>
+            <input id="itemAmount" type="number" min="0.01" step="0.01" placeholder="12.50" required>
+          </label>
+          <label>
+            <span>Kind</span>
+            <select id="itemType">
+              <option value="income">Money in</option>
+              <option value="expense">Money out</option>
+            </select>
+          </label>
+          <label>
+            <span>When?</span>
+            <input id="itemDate" type="date" required>
+          </label>
+          <button type="submit">Add to quest</button>
+        </form>
+
+        <form id="goalForm" class="goal-form">
+          <label>
+            <span>Saving goal</span>
+            <input id="goalName" type="text" maxlength="32" placeholder="Bike lights">
+          </label>
+          <label>
+            <span>Goal cost</span>
+            <input id="goalAmount" type="number" min="1" step="0.01" placeholder="50">
+          </label>
+          <button type="submit">Set goal</button>
+        </form>
+      </section>
+
+      <section class="panel map-panel">
+        <div class="panel-heading">
+          <p class="section-label">Money map</p>
+          <h2>See what is coming</h2>
+        </div>
+        <div id="timeline" class="timeline"></div>
+        <p id="budgetMessage" class="status-line">Add money in or out to begin your quest.</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <p class="section-label">Daily boost</p>
+          <h2>Make budgeting feel like a game</h2>
+        </div>
+        <div class="boost-card">
+          <div class="boost-icon">$</div>
+          <h3>Today&apos;s challenge</h3>
+          <p id="dailyChallenge">Add one future cost before it surprises you.</p>
+        </div>
+        <div class="badge-shelf" id="badgeShelf" aria-label="Unlocked badges"></div>
+        <div class="mini-quests" id="miniQuests">
+          <article data-quest="income"><b>1</b><span>Add money in.</span></article>
+          <article data-quest="future"><b>2</b><span>Add a future cost.</span></article>
+          <article data-quest="goal"><b>3</b><span>Set a saving goal.</span></article>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="game.js"></script>
+</body>
+</html>
